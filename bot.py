@@ -1,8 +1,12 @@
 import telebot
 import sqlite3
+import os
 
-# توکن رو اینجا بذارید
-bot = telebot.TeleBot("bot367060:8f4318cd-fa00-4a2c-8d08-b15c2410beb8")
+# توکن را فقط در متغیر محیطی نگهداری کنید.
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+if not BOT_TOKEN:
+    raise RuntimeError("متغیر TELEGRAM_BOT_TOKEN تنظیم نشده است.")
+bot = telebot.TeleBot(BOT_TOKEN)
 
 # دیتابیس ساده
 conn = sqlite3.connect("requests.db", check_same_thread=False)
